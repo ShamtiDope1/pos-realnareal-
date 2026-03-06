@@ -1,0 +1,57 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #111;
+    padding: 40px;
+}
+
+#main {
+    max-width: 900px;
+    margin: auto;
+}
+
+#header {
+    margin-bottom: 25px;
+}
+
+#header h2 {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+#orders {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#orders thead {
+    border-bottom: 2px solid #111;
+}
+
+#orders th {
+    text-align: left;
+    padding: 15px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#orders td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+#orders tbody tr:hover {
+    background: #f9f9f9;
+    transition: 0.2s ease;
+}

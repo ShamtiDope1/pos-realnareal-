@@ -1,0 +1,76 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Light background */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f8fb;  /* very light blue */
+}
+
+/* Login card */
+#login {
+    background-color: #ffffff;
+    padding: 35px;
+    width: 340px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Title */
+#login h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+/* Input group */
+.inputgrp {
+    margin-bottom: 18px;
+}
+
+.inputgrp label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #555;
+}
+
+.inputgrp input {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #dce3ea;
+    border-radius: 5px;
+    background-color: #f9fbfd;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+/* Light focus effect */
+.inputgrp input:focus {
+    border-color: #a3c4f3;
+    background-color: #ffffff;
+}
+
+/* Light button */
+#login1 {
+    width: 100%;
+    padding: 10px;
+    background-color: #a3c4f3;  /* soft blue */
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#login1:hover {
+    background-color: #8bb3f0;
+}

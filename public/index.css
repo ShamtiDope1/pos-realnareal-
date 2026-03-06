@@ -1,0 +1,110 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DynaPuff:wght@400..700&family=Gravitas+One&family=Limelight&family=Orbitron:wght@400..900&display=swap');
+
+* {
+  font-family: "DynaPuff", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+/* Product images */
+.con img {
+  width: auto;
+  max-width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+/* Product grid next to sidebar */
+#prod {
+  margin-left: 260px;    /* sidebar width + gap */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+
+/* Product hover effect */
+.con:hover {
+  background: #EFE7DA;
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+}
+
+/* Product card styling */
+.con {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 400px;
+  background: #F7F5F2;
+  color: #3A3A3A;
+  padding: 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+#prod h3,
+#prod label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cart */
+#cart {
+  padding: 5px;
+  width: 300px;
+  right: 2px;
+  top: 80px;
+  position: fixed;
+  background: #f7f5f2;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#total {
+  margin-top: auto;
+  padding: 10px;
+  font-weight: bold;
+  border-top: 1px solid #ccc;
+}
+
+/* Buttons */
+input[type="button"] {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+}
+
+input[type="button"]:hover {
+  background-color: #45a049;
+}
+
+/* Sidebar wrapper */
+#sb {
+  position: absolute;      /* fixed sidebar so it stays visible */
+  top: 120px;           /* leave space for header */
+  left: 20px;           /* distance from left */
+  width: 220px;         /* sidebar width */
+  bottom: 0;            /* stretch to bottom of viewport */
+  background: #f5f5f5;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-y: auto;     /* scroll if content taller than sidebar */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Sidebar content */
+#layout {
+  width: 100%;           /* full width of sidebar */
+  height: fit-content;
+}
