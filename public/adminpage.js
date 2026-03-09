@@ -1,3 +1,24 @@
+const tablebtn = document.getElementById("table-btn")
+const ttord = document.getElementById("ttord")
+const tr = document.getElementById("tr")
+const bestsell = document.getElementById("bestsell")
+const sales = document.getElementById("sales")
+
+
+function showdefault(){
+tablebtn.style.display = "block";
+ttord.style.display = "none";
+tr.style.display = "none";
+bestsell.style.display = "none";
+sales.style.display ="none"
+    
+}
+
+
+showdefault()
+
+
+
 async function data(){
 
     try{

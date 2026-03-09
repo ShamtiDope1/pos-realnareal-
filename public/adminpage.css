@@ -55,3 +55,85 @@ body {
     background: #f9f9f9;
     transition: 0.2s ease;
 }
+
+
+body{
+    font-family: Arial, sans-serif;
+    background:#ffffff;
+}
+
+#totalorders {
+    max-width: 900px;
+    margin: auto;
+}
+
+/* Title */
+#sales {
+    text-align: center;
+    margin-bottom: 20px;  /* space between title and cards */
+}
+
+/* Cards row */
+#cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* Cards (keep your existing styles) */
+#ttord, #tr, #bestsell {
+    flex: 1;
+    border: 1px solid #000;
+    border-radius: 6px;
+    padding: 15px;
+    background: #fff;
+    text-align: center;
+}
+/* Text */
+#ttord h2, #tr h2, #bestsell h2{
+    font-size:16px;
+}
+
+#ttord h3, #tr h3, #bestsell h3{
+    font-size:22px;
+    margin-top:8px;
+}
+
+
+#sidebar{
+    width: 230px;
+    height: 100vh;
+    background: #1f2937;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding-top: 25px;
+    box-shadow: 3px 0 10px rgba(0,0,0,0.2);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Sidebar items */
+.sidebar-item{
+    display: block;
+    padding: 14px 22px;
+    color: #e5e7eb;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    border-left: 4px solid transparent;
+    transition: all 0.25s ease;
+}
+
+/* Hover effect */
+.sidebar-item:hover{
+    background: #374151;
+    border-left: 4px solid #3b82f6;
+    padding-left: 26px;
+}
+
+/* Active item example */
+.sidebar-item.active{
+    background: #374151;
+    border-left: 4px solid #3b82f6;
+    color: #ffffff;
+}
