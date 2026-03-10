@@ -16,46 +16,43 @@ body {
     margin: auto;
 }
 
-#header {
-    margin-bottom: 25px;
+#header{
+    margin-bottom: 10px;
 }
 
-#header h2 {
-    font-size: 26px;
-    font-weight: 600;
+#header h2{
+    text-align: left;
+    font-family: Arial, sans-serif;
+    font-weight: 500;
 }
 
-#orders {
+/* Minimalist table like the other one */
+#orders{
     width: 100%;
     border-collapse: collapse;
-    background: #fff;
-    border-radius: 8px;
-    overflow: hidden;
+    font-family: Arial, sans-serif;
 }
 
-#orders thead {
-    border-bottom: 2px solid #111;
-}
-
-#orders th {
+/* Header */
+#orders th{
     text-align: left;
-    padding: 15px;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    padding: 10px;
+    border-bottom: 2px solid #e5e5e5;
+    font-weight: 500;
+    color: #444;
 }
 
-#orders td {
-    padding: 15px;
-    border-bottom: 1px solid #eee;
-    font-size: 14px;
+/* Cells */
+#orders td{
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
 }
 
-#orders tbody tr:hover {
+/* Hover */
+#orders tr:hover{
     background: #f9f9f9;
-    transition: 0.2s ease;
 }
-
 
 body{
     font-family: Arial, sans-serif;
@@ -71,6 +68,10 @@ body{
 #sales {
     text-align: center;
     margin-bottom: 20px;  /* space between title and cards */
+}
+
+#sales h2{
+    text-align: left;
 }
 
 /* Cards row */
@@ -136,4 +137,79 @@ body{
     background: #374151;
     border-left: 4px solid #3b82f6;
     color: #ffffff;
+}
+
+
+/* Right align the header */
+#productstbl h2{
+    text-align: left;
+    font-weight: 500;
+    margin-bottom: 10px;
+    font-family: Arial, sans-serif;
+}
+
+/* Minimalist table */
+#prod1{
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+}
+
+/* Header style */
+#prod1 th{
+    text-align: left;
+    padding: 10px;
+    border-bottom: 2px solid #e5e5e5;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Cell style */
+#prod1 td{
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+}
+
+/* Row hover */
+#prod1 tr:hover{
+    background: #f9f9f9;
+}
+
+#suppliersec{
+    margin-bottom: 10px;
+}
+
+#supply div{
+    text-align: left;
+    font-family: Arial, sans-serif;
+    font-weight: 500;
+}
+
+/* Minimalist table like the other one */
+#suppliersec1{
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+#suppliersec1 th{
+    text-align: left;
+    padding: 10px;
+    border-bottom: 2px solid #e5e5e5;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Cells */
+#suppliersec1 td{
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+}
+
+/* Hover */
+#suppliersec1 tr:hover{
+    background: #f9f9f9;
 }

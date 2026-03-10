@@ -3,21 +3,86 @@ const ttord = document.getElementById("ttord")
 const tr = document.getElementById("tr")
 const bestsell = document.getElementById("bestsell")
 const sales = document.getElementById("sales")
-
+const dashboard = document.getElementById("dashboard-btn")
+const header = document.getElementById("header")
+const orders3 = document.getElementById("orderstbl")
+const products = document.getElementById("products")
+const productsbtn = document.getElementById("products-btn")
+const suppliersec = document.getElementById("suppliersec")
+const suppliersbtn = document.getElementById("suppliers-btn")
 
 function showdefault(){
-tablebtn.style.display = "block";
 ttord.style.display = "none";
 tr.style.display = "none";
 bestsell.style.display = "none";
-sales.style.display ="none"
-    
+sales.style.display ="none";
+products.style.display ="none";
+suppliersec.style.display ="none"; 
 }
 
 
 showdefault()
 
 
+tablebtn.addEventListener("click", (a) => {
+header.style.display="block";
+orders3.style.display = "block"
+ttord.style.display = "none";
+tr.style.display = "none";
+bestsell.style.display = "none";
+sales.style.display ="none";
+products.style.display ="none";
+suppliersec.style.display ="none"; 
+})
+
+
+
+
+dashboard.addEventListener("click", (e) =>  {
+e.preventDefault()
+ttord.style.display = "block";
+tr.style.display = "block";
+bestsell.style.display = "block";
+sales.style.display ="block"
+orders3.style.display = "none"
+header.style.display = "none";
+products.style.display ="none";
+suppliersec.style.display ="none"; 
+})
+
+productsbtn.addEventListener("click", (b) => {
+b.preventDefault()
+products.style.display = "block";
+ttord.style.display = "none";
+tr.style.display = "none";
+bestsell.style.display = "none";
+sales.style.display ="none"
+orders3.style.display = "none"
+header.style.display = "none";
+suppliersec.style.display ="none"; 
+
+})
+
+
+suppliersbtn.addEventListener("click", (c) => {
+c.preventDefault()
+suppliersec.style.display = "block"; 
+products.style.display = "none";
+ttord.style.display = "none";
+tr.style.display = "none";
+bestsell.style.display = "none";
+sales.style.display ="none"
+orders3.style.display = "none"
+header.style.display = "none";
+ttord.style.display = "none";
+tr.style.display = "none";
+bestsell.style.display = "none";
+sales.style.display ="none"
+orders3.style.display = "none"
+header.style.display = "none";
+
+
+})
 
 async function data(){
 
