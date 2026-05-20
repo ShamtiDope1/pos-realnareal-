@@ -29,8 +29,12 @@ const fn = document.getElementById("fn")
 const timein1 = document.getElementById("timein1")
 const timeout = document.getElementById("timeout")
 const close = document.querySelectorAll(".close")
-
-
+const supname = document.getElementById("supname")
+const ownerfn  = document.getElementById("ownerfn")
+const ownerln = document.getElementById("ownerln")
+const phone1 = document.getElementById("phone1")
+const add1 = document.getElementById("add1")
+const suppprod = document.getElementById("suppprod")
 
 function showdefault(){
 ttord.style.display = "none";
@@ -200,7 +204,7 @@ sbmtshift.addEventListener("click", () => {
     fshift.style.display = "block";
 });
 
-sbmtshift.addEventListener("click", () => {
+sbmtshift.addEventListener("click", async () => {
     const data2 = {
         first_name: fn.value,
         last_name: ln.value,
@@ -217,9 +221,18 @@ sbmtshift.addEventListener("click", () => {
         !data2.time_out
     ) {
         alert("Wrong Credentials");
-    } else {
-        shiftdata1(data2);
-        alert("Successfully Added");
+    }   try {
+        const result = await shiftdata1(data2);
+
+        if (result?.success) {
+            alert("Successfully Added. ID: " + result.id);
+        } else {
+            alert("Failed to add shift");
+        }
+
+    } catch (err) {
+        console.log("Error:", err);
+        alert("Server error");
     }
 });
 
@@ -231,8 +244,33 @@ sbmt1.addEventListener("click", (c1) =>{
 
     supplierform.style.display ="block";
 
-    sbmtsupp.addEventListener("click", () => {
+    sbmtsupp.addEventListener("click", async () => {
+
+const sdata = {
+shop_name: supname.value,
+first_name: ownerfn.value,
+last_name: ownerln.value,
+phone_number: phone1.value,
+address: add1.value,
+supplierprod: suppprod.value
+}
+
+
         alert("Successfully Added")
+
+        try{
+
+             const result = await supplierdata(sdata);
+             console.log("Backend Response:". result);
+
+             if(result?.success){
+                alert("Supplier added sucessfully")
+             } 
+        }
+        catch(err){
+            console.log("Supplier error:", err);
+                alert("Server error");
+        }
 
     })
 
@@ -242,6 +280,43 @@ sbmt1.addEventListener("click", (c1) =>{
 data()
  
 /* for server */
+
+
+shiftdata3()
+
+
+async function shiftdata3(){
+
+try{
+  const res = await fetch("http://localhost:3001/admin/shift")
+  if(!res.ok){
+    throw new Error("Failed to load" + res.status)
+  }
+
+const shifts = await res.json();
+const shifttable = document.getElementById("shiftlist")
+if(!shifttable) throw new Error ("Table not found");
+
+shifttable.innerHTML = "";
+
+shifts.forEach(c5 => {
+
+shifttable.innerHTML+= `<tr>
+<td> ${c5.first_name}</td>
+<td> ${c5.last_name}</td>
+<td> ${c5.time_in}</td>
+<td> ${c5.time_out}</td>  `
+});
+
+
+}
+catch(err){
+console.error("Shift list can't load", err)
+
+}
+
+
+}
 
 proddata1()
 async function proddata1(){
@@ -280,6 +355,47 @@ async function proddata1(){
 
     }
 }
+
+
+supply()
+async function  supply(){
+
+
+    try{
+
+        const res = await fetch("http://localhost:3001/admin/suppliers")
+        if(!res.ok){
+
+            throw new Error("Failed to load" + res.status)
+        }
+        const supplier1 = await res.json();
+        const supplierlist = document.getElementById("suppliersec2")
+        if(!supplierlist) throw new Error ("Table not found");
+
+        supplierlist.innerHTML = "";
+
+        supplier1.forEach( n => {
+
+        supplierlist.innerHTML =`<tr> 
+        <td>${n.supplier_id}</td>
+        <td>${n.shop_name}</td>
+        <td>${n.first_name}</td>
+        <td>${n.last_name}</td>
+        <td>${n.phone_number}</td>
+        <td>${n.address}</td>
+        <td>${n.supplierprod}</td>
+            </tr>`
+
+
+
+        })
+    }
+    catch(err){
+        console.error("Suppliers page can't load:", err)
+    }
+}
+
+
 async function data(){
 
     try{
@@ -320,8 +436,60 @@ console.error("Admin page cant load: ", err);
 
 
 
+best()
+async function best() {
+
+    try{
+
+const res = await fetch('http://localhost:3001/admin/amount')
+
+const sales1 = await res.json();
+ console.log(sales1)
+document.getElementById("rev").textContent = sales1.totalsales
+    }
+
+    catch(err){
+        console.error("Error Loading sales:", err)
+
+    }
+    
+}
+
+bestsells1()
+async function bestsells1(){
 
 
+   try{
+    const res = await fetch ("http://localhost:3001/admin/bestsells")
+
+    const best3 = await res.json();
+    console.log(best3)
+document.getElementById("bestsell1").textContent = best3.best2
+        
+
+   }
+   catch(err){
+    console.error("Error fetching best sells:", err)
+   } 
+}
+
+
+
+
+
+async function loadsales() {
+    try{
+
+        const res = await fetch('http://localhost:3001/admin/sales')
+
+        const data = await  res.json();
+       document.getElementById('ttord1').textContent = data.totalorder;
+  } catch (err) {
+    console.error('Error loading sales:', err);
+  }
+}
+
+loadsales();
 
 async function deletebtn(id, button) {
 try{
@@ -342,16 +510,51 @@ try{
     }
 
 
+
+    async function supplierdata(sdata){
+        try{
+
+       
+        const res = await fetch("http://localhost:3001/admin/supplier",{
+            method: "POST", 
+            headers:{"Content-type":"application/json"},
+            body: JSON.stringify(sdata)
+    })
+      const result = await res.json();
+      console.log("HTTP Status:", res.status);
+        console.log("Backend Response:", result);
+
+        return result;
+
+ }
+
+  
+
+    catch(err){
+
+            console.log("Fetch Failed", err)
+
+    }
+    }
+
+
+
+
+
+
+
+
 async function shiftdata1(data2){
 
     try{
 
         const res = await fetch("http://localhost:3001/admin/shift", {
             method: "POST",
-       headers: { "Content-Type": "application/json" },
+             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data2)
         })
         const result = await res.json();
+          return result; 
     } catch (err) {
 
                 console.log("Fetch Failed", err)
@@ -378,6 +581,7 @@ async function shiftdata1(data2){
         console.log("Fetch Failed", err)
     }
 }
+
 
 
 
